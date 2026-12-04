@@ -1,6 +1,6 @@
 # skillpack v2
 
-Nineteen Claude Code skills that work as one loop: **give a goal, walk away, get a
+Twenty Claude Code skills that work as one loop: **give a goal, walk away, get a
 verified report back.**
 
 They are deliberately small and they share one idea — *a claim is worth nothing
@@ -20,6 +20,7 @@ know" rather than filling a gap with a plausible sentence.
 | **`/standup <goal>`** | Same persistence, different rhythm: a fixed **assess → triage → configure → analyze** cycle each pass. For standing something *up* — a service, a box, a pipeline. |
 | **`/steer [notes] [--status\|--stop]`** | Hands the running session to an autonomous supervisor that watches its event stream, answers questions it raises, and pulls it back when the work drifts — so you can walk away *mid-task*, not only at the start. |
 | **`/readout [topic]`** | Six questions, plain English, every claim re-checked this turn. Status, not a log dump. |
+| **`/short [topic]`** | A `/readout` in `/pe`: the same six-question verified status, written in plain English, short and direct, printed to the console only. |
 | **`/eclaude [dir] [--name N]`** | Opens a fresh session in its own window — own context, own terminal, independently watchable. Starts in the current directory and on the current config dir unless told otherwise. |
 | **`/sid`** | Prints this session's id and where its transcript lives, so you can attach to it from outside. |
 | **`/drive <sid\|name> <text>`** | Types into an interactive program the shell tool cannot reach — a live prompt, an installer, a pager, a password prompt. |
@@ -40,7 +41,7 @@ alternatives; if your environment does not permit them, leave the settings
 unset and everything works.
 
 `/steer`, `/eclaude` and `/drive` need the supervisor in [`latch/`](latch/)
-running. `/turbo`, `/standup`, `/readout`, `/sid`, `/asap`, `/give`, `/check5`, `/fixfail`, `/elearn`, `/keep-awake`, `/ad-qa`, `/se-notes`, `/dt-spend-eval`, `/intel`, `/solution` and `/debrief` do not.
+running. `/turbo`, `/standup`, `/readout`, `/short`, `/sid`, `/asap`, `/give`, `/check5`, `/fixfail`, `/elearn`, `/keep-awake`, `/ad-qa`, `/se-notes`, `/dt-spend-eval`, `/intel`, `/solution` and `/debrief` do not.
 
 `/turbo` and `/standup` both finish by printing a `/readout` and sending the
 same text to your phone.
@@ -56,6 +57,7 @@ Arguments in `<>` are required, `[]` optional.
 | `/standup <goal>` | Same as `/turbo`, using the assess → triage → configure → analyze cycle. |
 | `/asap [goal]` | No goal = the "next steps" from the last answer. |
 | `/readout [focus]` | Optional session / ticket / epic to focus on; default is everything in scope. |
+| `/short [focus]` | Optional text names the work to report on. Prints a `/readout in /pe` to the console; does not text it. |
 | `/give` | No arguments. Read-only. |
 | `/check5 [watch list]` | What to watch and what counts as a real change. Empty = builds the list from the work in flight. Re-arms every 300 s until the work is done. |
 | `/fixfail [failure]` | Empty = the most recent failure in this session. |
@@ -90,6 +92,7 @@ that depends on it inherits that.
 | `/turbo` | yes | yes |
 | `/standup` | yes | yes |
 | `/readout` | yes | yes |
+| `/short` | yes | yes |
 | `/asap` | yes | yes |
 | `/give` | yes | yes |
 | `/check5` | yes | yes |
@@ -196,7 +199,7 @@ a recipient.**
 
 ### 3. Wire up latch — macOS only, and the step people miss
 
-Five skills work with no setup: `/turbo`, `/standup`, `/readout`, `/sid`, `/ad-qa`.
+Six skills work with no setup: `/turbo`, `/standup`, `/readout`, `/short`, `/sid`, `/ad-qa`.
 **`/steer` and `/drive` will appear in the user's skill list and silently fail
 to do anything useful unless this step is done.** That is the failure this
 section exists to prevent.

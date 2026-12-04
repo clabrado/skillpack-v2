@@ -14,7 +14,7 @@ $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $src  = Join-Path $root 'skills'
 $dest = if ($env:CLAUDE_SKILLS_DIR) { $env:CLAUDE_SKILLS_DIR } else { Join-Path $HOME '.claude\skills' }
 
-$skills        = @('turbo', 'standup', 'readout', 'sid', 'eclaude', 'asap', 'give', 'check5', 'fixfail', 'ad-qa', 'se-notes')
+$skills        = @('turbo', 'standup', 'readout', 'short', 'sid', 'eclaude', 'asap', 'give', 'check5', 'fixfail', 'ad-qa', 'se-notes')
 $unixOnly      = @('steer', 'drive')
 
 if (-not (Test-Path -LiteralPath $src)) {
